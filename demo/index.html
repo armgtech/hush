@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try Hush</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Turn Hush on and hear the noise go away. Nothing to install.">
+<meta property="og:title" content="Try Hush right here: tap to remove the noise">
+<meta property="og:description" content="Play a noisy call, turn Hush on, and hear the difference. Nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imer0212.github.io/hush/demo/">
+<meta property="og:image" content="https://imer0212.github.io/hush/img/share.jpg">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" href="../img/icon.png">
+<script>
+// The demo opens only from Facebook: inside the Facebook app, or by a click on facebook.com. (This computer is allowed, for testing.)
+(function(){
+  var app=/FBAN|FBAV|FB_IAB/.test(navigator.userAgent),from='';
+  try{from=new URL(document.referrer).hostname}catch(e){}
+  var ok=app||/(^|\.)facebook\.com$/.test(from)||/^com\.facebook\./.test(from);
+  if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/gate/.test(location.search))ok=true;
+  document.documentElement.className=ok?'open':'shut';
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f4f8;--soft:#a9acba;--act:#7a55f5;--voice:#a48bff;--noise:#ff9d3d;--ok:#3fd48a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#0c0e13;color:var(--ink);font:16px/1.45 Onest,"Segoe UI",system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:22px;line-height:1.2;font-weight:800}h2{font-size:16px;font-weight:700;color:var(--soft)}
+.soft{color:var(--soft)}
+button{font:700 16px/1.2 Onest,"Segoe UI",system-ui,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--noise);outline-offset:2px}
+main,#shut{width:min(460px,100%);margin:auto;padding:16px 14px 32px}
+.shut main,.open #shut{display:none}
+#shut{min-height:100vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px}
+.top{display:flex;align-items:center;gap:12px;padding:2px 4px 14px}
+.card{background:linear-gradient(#262932,#1a1c23);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:inset 0 1px 0 #454955,0 6px 0 #07080b}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sw{flex:none;width:76px;height:42px;border-radius:21px;background:#4a4e5b;position:relative;box-shadow:inset 0 3px 5px #0006;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:linear-gradient(#fff,#c3c5d2);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--act)}.sw[aria-checked=true]::after{transform:translateX(34px)}
+#state{color:var(--noise);font-weight:500}.on #state{color:var(--ok)}
+canvas{display:block;width:100%;height:84px;margin:14px 0}
+.main{width:100%;min-height:54px;border-radius:15px;background:linear-gradient(#8e6dff,#6a45ee);box-shadow:0 5px 0 #4327a8}
+.main:active{transform:translateY(3px);box-shadow:0 2px 0 #4327a8}
+.main:disabled{background:#3b3e49;box-shadow:0 5px 0 #15171c;cursor:default}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#0f1116;border-radius:15px;padding:5px;margin-top:10px}
+.seg button{min-height:46px;background:none;border-radius:11px;color:var(--soft);padding:4px}
+.seg button[aria-pressed=true]{background:linear-gradient(#8e6dff,#6a45ee);color:#fff;box-shadow:0 3px 0 #4327a8}
+.note{font-size:14px;color:var(--soft);margin-top:14px}.note:empty{display:none}
+.vol{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.vol button{min-height:44px;padding:0 16px;border-radius:12px;background:linear-gradient(#3a3d48,#23252d);box-shadow:0 3px 0 #0b0c10}
+input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--act)}
+.buy{background:var(--act);box-shadow:none}.buy p{margin:6px 0 16px;color:#f0ebff}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:#fff;color:#21124f;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="shut">
+  <img src="../img/icon.png" width="72" height="72" alt="">
+  <h1>This demo opens on Facebook</h1>
+  <p class="soft">Find the Hush demo post on our page and tap it there.</p>
+  <a class="go" href="https://www.facebook.com/profile.php?id=61597756030163">Go to our Facebook page</a>
+</div>
+
+<main id="app">
+  <div class="top"><img src="../img/icon.png" width="46" height="46" alt=""><div><h1>Hush</h1><p class="soft">Live demo, nothing to install</p></div></div>
+
+  <section class="card">
+    <div class="head"><div><h1 id="title">Hush is off</h1><p id="state" aria-live="polite">Callers hear the noise</p></div>
+      <button class="sw" id="power" role="switch" aria-checked="false" aria-label="Hush noise cancelling"></button></div>
+    <canvas id="meter" role="img" aria-label="Sound level"></canvas>
+    <button class="main" id="play">Play the noisy call</button>
+    <p class="note" id="note" aria-live="polite">Play it, then turn Hush on with the switch.</p>
+  </section>
+
+  <section class="card">
+    <h2>Background noise</h2>
+    <div class="seg" id="scenes">
+      <button data-v="fan" aria-pressed="true">Fan</button><button data-v="traffic" aria-pressed="false">Traffic</button><button data-v="keyboard" aria-pressed="false">Typing</button><button data-v="mic" aria-pressed="false">My mic</button>
+    </div>
+    <h2 style="margin-top:20px">Noise cancellation</h2>
+    <div class="seg" id="levels">
+      <button data-v="0" aria-pressed="true">Auto</button><button data-v="1" aria-pressed="false">1x</button><button data-v="2" aria-pressed="false">2x</button><button data-v="4" aria-pressed="false">4x</button><button data-v="8" aria-pressed="false">8x</button>
+    </div>
+    <div class="vol"><h2><label for="vol">Volume</label> <span id="volt" style="color:var(--ink)">1.00x</span></h2><button id="two">2x volume</button></div>
+    <input type="range" id="vol" min="0" max="2" step="0.05" value="1">
+  </section>
+
+  <section class="card buy">
+    <h1>Want this on your calls?</h1>
+    <p>Hush is for Windows PCs. ₱250, one-time payment.</p>
+    <a class="go" href="https://www.facebook.com/profile.php?id=61597756030163">Message us on Facebook</a>
+  </section>
+  <p class="note" style="padding:0 6px">The sample voice and noises are computer-made, and they were cleaned by Hush's own noise engine. Voice Recognition, captions and transcript are in the full app. Noise engine: DeepFilterNet3 (<a href="model/LICENSE.txt" style="color:inherit">license</a>).</p>
+</main>
+
+<script src="demo.js"></script>
+</body>
+</html>
