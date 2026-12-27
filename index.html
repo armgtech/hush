@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hush by ARMG Tech</title>
-<meta name="description" content="Hush cleans background noise from your microphone while you talk. For Windows. Free for 60 minutes every day, or ₱250 one time.">
+<title>Hush: noise cancelling mic app for Windows PC | ARMG Tech</title>
+<meta name="description" content="Noise cancelling app for your microphone on Windows PC. Use it with Zoom, Google Meet, Teams and Discord. Free for 60 minutes every day, or ₱250 one time.">
 <meta property="og:title" content="Hush: noise cancelling for your mic">
 <meta property="og:description" content="Free for 60 minutes every day. ₱250 one-time payment. For Windows.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imer0212.github.io/hush/">
 <meta property="og:image" content="https://imer0212.github.io/hush/img/share.jpg">
 <meta name="theme-color" content="#21124f">
+<link rel="canonical" href="https://imer0212.github.io/hush/">
 <link rel="icon" href="img/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hush","description":"Noise cancelling app for your microphone on Windows PC","url":"https://imer0212.github.io/hush/","image":"https://imer0212.github.io/hush/img/share.jpg","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","author":{"@type":"Organization","name":"ARMG Tech"},"offers":{"@type":"Offer","price":"250","priceCurrency":"PHP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
@@ -127,7 +129,7 @@ footer .fine{flex-basis:100%;max-width:none;font-size:14px;color:#b3a6dc}
           <a class="btn" data-get href="https://github.com/imer0212/hush-releases/releases/latest">Download for Windows</a>
           <a class="btn line" href="https://www.facebook.com/profile.php?id=61597756030163">Message us</a>
         </div>
-        <p style="font-size:16px">Free for 60 minutes every day. <span id="ver"></span></p>
+        <p style="font-size:16px"><span id="pc" role="status"></span>Free for 60 minutes every day. <span id="ver"></span></p>
         <button class="sw" id="sw" role="switch" aria-checked="false"><i></i><span id="swt">Hush is off: noise and voice go through</span></button>
       </div>
       <img class="app" src="img/app-dark.png" width="760" height="1170" alt="The Hush window, showing Ready for your call, the Test mic button, sound quality, noise cancellation and volume">
@@ -228,11 +230,31 @@ wave.innerHTML=h;
 const set=on=>{head.classList.toggle('on',on);sw.setAttribute('aria-checked',on);txt.textContent=on?'Hush is on: your voice goes through':'Hush is off: noise and voice go through'};
 sw.onclick=()=>set(sw.getAttribute('aria-checked')!=='true');
 set(false);
+// Phones cannot run Hush, so their buttons send the link to a PC instead of downloading the installer.
+const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+if(phone){
+  const url='https://imer0212.github.io/hush/',pc=document.getElementById('pc');
+  const say=m=>{pc.textContent=m+' '};
+  say('Hush is for Windows PCs. Send yourself the link, then open it on your PC.');
+  document.querySelectorAll('[data-get]').forEach(a=>{
+    a.textContent=a.closest('nav')?'Get the link':'Send the link to my PC';
+    a.href=url;
+    a.onclick=async e=>{
+      e.preventDefault();
+      if(navigator.share){
+        try{await navigator.share({title:'Hush for Windows PC',url});return}
+        catch(x){if(x.name==='AbortError')return}
+      }
+      try{await navigator.clipboard.writeText(url);a.textContent='Link copied';say('Link copied. Message or email it to yourself, then open it on your PC.')}
+      catch(x){a.textContent='imer0212.github.io/hush';say('On your PC, open imer0212.github.io/hush.')}
+    };
+  });
+}
 // Point every download button at the newest installer. If this fails, the buttons still open the releases page.
 fetch('https://api.github.com/repos/imer0212/hush-releases/releases/latest').then(r=>r.ok?r.json():null).then(d=>{
   const f=d&&d.assets.find(a=>/^Hush-Setup.*\.exe$/.test(a.name));
   if(!f)return;
-  document.querySelectorAll('[data-get]').forEach(a=>a.href=f.browser_download_url);
+  if(!phone)document.querySelectorAll('[data-get]').forEach(a=>a.href=f.browser_download_url);
   document.getElementById('ver').textContent=`Version ${d.tag_name.replace(/^v/,'')}, ${Math.round(f.size/1048576)} MB.`;
 }).catch(()=>{});
 }
