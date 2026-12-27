@@ -8,12 +8,12 @@
 <meta property="og:title" content="Hush: noise cancelling for your mic">
 <meta property="og:description" content="Free for 60 minutes every day. ₱250 one-time payment. For Windows.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://imer0212.github.io/hush/">
-<meta property="og:image" content="https://imer0212.github.io/hush/img/share.jpg">
+<meta property="og:url" content="https://armgtech.github.io/hush/">
+<meta property="og:image" content="https://armgtech.github.io/hush/img/share.jpg">
 <meta name="theme-color" content="#21124f">
-<link rel="canonical" href="https://imer0212.github.io/hush/">
+<link rel="canonical" href="https://armgtech.github.io/hush/">
 <link rel="icon" href="img/icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hush","description":"Noise cancelling app for your microphone on Windows PC","url":"https://imer0212.github.io/hush/","image":"https://imer0212.github.io/hush/img/share.jpg","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","author":{"@type":"Organization","name":"ARMG Tech"},"offers":{"@type":"Offer","price":"250","priceCurrency":"PHP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hush","description":"Noise cancelling app for your microphone on Windows PC","url":"https://armgtech.github.io/hush/","image":"https://armgtech.github.io/hush/img/share.jpg","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","author":{"@type":"Organization","name":"ARMG Tech"},"offers":{"@type":"Offer","price":"250","priceCurrency":"PHP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
@@ -231,7 +231,7 @@ set(false);
 // Phones cannot run Hush, so their buttons send the link to a PC instead of downloading the installer.
 const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 if(phone){
-  const url='https://imer0212.github.io/hush/',pc=document.getElementById('pc');
+  const url='https://armgtech.github.io/hush/',pc=document.getElementById('pc');
   const say=m=>{pc.textContent=m+' '};
   say('Hush is for Windows PCs. Send yourself the link, then open it on your PC.');
   document.querySelectorAll('[data-get]').forEach(a=>{
@@ -244,7 +244,7 @@ if(phone){
         catch(x){if(x.name==='AbortError')return}
       }
       try{await navigator.clipboard.writeText(url);a.textContent='Link copied';say('Link copied. Message or email it to yourself, then open it on your PC.')}
-      catch(x){a.textContent='imer0212.github.io/hush';say('On your PC, open imer0212.github.io/hush.')}
+      catch(x){a.textContent='armgtech.github.io/hush';say('On your PC, open armgtech.github.io/hush.')}
     };
   });
 }
