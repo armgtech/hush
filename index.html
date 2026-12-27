@@ -118,14 +118,14 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
       <a class="hide" href="#setup">Setup</a>
       <a class="hide" href="#price">Price</a>
       <a class="hide" href="#questions">Questions</a>
-      <a class="btn lite" data-get href="https://github.com/imer0212/hush-releases/releases/latest">Download</a>
+      <a class="btn lite" data-get href="https://github.com/armgtech/hush-releases/releases/latest">Download</a>
     </nav>
     <div class="hero">
       <div class="copy">
         <h1>Let them hear you, not the videoke next door</h1>
         <p>Hush cleans the background noise from your microphone while you talk. Use it with Zoom, Google Meet, Microsoft Teams, Discord and other apps that let you choose a microphone.</p>
         <div class="row">
-          <a class="btn" data-get href="https://github.com/imer0212/hush-releases/releases/latest">Download for Windows</a>
+          <a class="btn" data-get href="https://github.com/armgtech/hush-releases/releases/latest">Download for Windows</a>
           <a class="btn line" href="https://www.facebook.com/profile.php?id=61597756030163">Message us</a>
         </div>
         <p style="font-size:16px"><span id="pc" role="status"></span>Free for 60 minutes every day. <span id="ver"></span></p>
@@ -187,7 +187,7 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
     <p class="lead">One-time payment for one Windows PC. No subscription.</p>
     <div class="row">
       <a class="btn lite" href="https://www.facebook.com/profile.php?id=61597756030163">Message us to buy</a>
-      <a class="btn line" data-get href="https://github.com/imer0212/hush-releases/releases/latest">Try it free first</a>
+      <a class="btn line" data-get href="https://github.com/armgtech/hush-releases/releases/latest">Try it free first</a>
     </div>
   </div>
   <div class="side">
@@ -249,7 +249,7 @@ if(phone){
   });
 }
 // Point every download button at the newest installer. If this fails, the buttons still open the releases page.
-fetch('https://api.github.com/repos/imer0212/hush-releases/releases/latest').then(r=>r.ok?r.json():null).then(d=>{
+fetch('https://api.github.com/repos/armgtech/hush-releases/releases/latest').then(r=>r.ok?r.json():null).then(d=>{
   const f=d&&d.assets.find(a=>/^Hush-Setup.*\.exe$/.test(a.name));
   if(!f)return;
   if(!phone)document.querySelectorAll('[data-get]').forEach(a=>a.href=f.browser_download_url);
