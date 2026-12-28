@@ -10,10 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://armgtech.github.io/hush/">
 <meta property="og:image" content="https://armgtech.github.io/hush/img/share.jpg?v=2">
+<meta property="og:site_name" content="Hush by ARMG Tech">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#21124f">
 <link rel="canonical" href="https://armgtech.github.io/hush/">
 <link rel="icon" href="img/icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hush","description":"Noise cancelling app for your microphone on Windows PC","url":"https://armgtech.github.io/hush/","image":"https://armgtech.github.io/hush/img/share.jpg","operatingSystem":"Windows","applicationCategory":"UtilitiesApplication","author":{"@type":"Organization","name":"ARMG Tech"},"offers":{"@type":"Offer","price":"250","priceCurrency":"PHP"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Hush", "description": "Noise cancelling app for your microphone on Windows PC", "url": "https://armgtech.github.io/hush/", "image": "https://armgtech.github.io/hush/img/share.jpg", "screenshot": "https://armgtech.github.io/hush/img/app-dark.png", "downloadUrl": "https://github.com/armgtech/hush-releases/releases/latest", "operatingSystem": "Windows", "applicationCategory": "UtilitiesApplication", "featureList": ["Noise cancellation from 1x to 8x or Auto", "Voice Recognition", "Test mic", "Live captions and transcript in English", "Break timer with alarm"], "author": {"@id": "https://armgtech.github.io/hush/#org"}, "offers": {"@type": "Offer", "price": "250", "priceCurrency": "PHP", "description": "One-time payment for one Windows PC. Free for 60 minutes every day."}}, {"@type": "Organization", "@id": "https://armgtech.github.io/hush/#org", "name": "ARMG Tech", "alternateName": "ARMG Technology", "url": "https://armgtech.github.io/hush/", "logo": "https://armgtech.github.io/hush/img/icon.png", "email": "armgtechnology@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597756030163", "https://www.instagram.com/armgtechnology/", "https://www.tiktok.com/@armg.tech", "https://github.com/armgtech"]}, {"@type": "WebSite", "name": "Hush by ARMG Tech", "url": "https://armgtech.github.io/hush/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my call sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hush processes your audio on your own PC, not in the cloud."}}, {"@type": "Question", "name": "How much is Hush, and how do I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "₱250, one-time payment, for one Windows PC. Install Hush, open Settings and press Buy a license. You pay with GCash, and we email your activation code after we check the payment."}}, {"@type": "Question", "name": "Is there a free version?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hush is free for 60 minutes every day, and you don't need a card."}}, {"@type": "Question", "name": "Will it remove every sound?", "acceptedAnswer": {"@type": "Answer", "text": "No app can promise that. Hush reduces noise like fans, traffic and keyboards. Try the free minutes with your own mic, and press Test mic to hear what your callers hear."}}, {"@type": "Question", "name": "Is it safe to install?", "acceptedAnswer": {"@type": "Answer", "text": "Hush is made by a small developer, so Windows may show a warning for a new app. Download it only from this website or our GitHub page, and scan the file with your antivirus first if you want to be sure."}}, {"@type": "Question", "name": "Does it work on Mac or phones?", "acceptedAnswer": {"@type": "Answer", "text": "Not at the moment. Hush is for Windows PCs."}}, {"@type": "Question", "name": "Do captions need the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Only once, to download the caption files. After that, captions work offline. They are in English."}}, {"@type": "Question", "name": "Can I use one code on two computers?", "acceptedAnswer": {"@type": "Answer", "text": "One code activates one Windows PC. Message us if you need more."}}, {"@type": "Question", "name": "Can I use Hush at work?", "acceptedAnswer": {"@type": "Answer", "text": "Follow your company's rules about installing apps, and check with your team first if you're not sure."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
@@ -84,6 +86,8 @@ ol h3{color:var(--ink);margin-bottom:6px}
 .price .btn.line{box-shadow:inset 0 0 0 2px #fff}.price .btn.line:hover{background:#5a36da}
 .side{display:grid;gap:26px}.side p{color:#f0ebff}
 
+.gd{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}.gd li{border-top:4px solid var(--act);padding-top:16px;color:var(--soft)}.gd h3{margin-bottom:6px}.gd a{color:var(--ink)}.gd a:hover{color:var(--act)}
+
 details{border-bottom:1px solid #d6cef2}
 summary{cursor:pointer;font-weight:700;font-size:19px;padding:20px 40px 20px 0;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -118,6 +122,7 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
       <a class="hide" href="#setup">Setup</a>
       <a class="hide" href="#price">Price</a>
       <a class="hide" href="#questions">Questions</a>
+      <a class="hide" href="guides/">Free guides</a>
       <a class="btn lite" data-get href="https://github.com/armgtech/hush-releases/releases/latest">Download</a>
     </nav>
     <div class="hero">
@@ -197,10 +202,20 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
   </div>
 </div></section>
 
-<section class="band faq" id="questions"><div class="in">
+<section class="band" id="guides"><div class="in">
+  <h2>Free guides for clearer calls</h2>
+  <p class="lead" style="margin-top:14px">Useful even if you never install Hush.</p>
+  <ul class="gd"><li><h3><a href="guides/background-noise-zoom-google-meet-teams.html">Bawasan ang background noise sa Zoom, Meet at Teams</a></h3>Saan i-on ang libreng noise suppression sa bawat app.</li><li><h3><a href="guides/test-mic-bago-interview.html">I-test ang mic bago ang online interview</a></h3>Checklist para walang &quot;Can you hear me?&quot; sa simula.</li><li><h3><a href="guides/ingay-ng-electric-fan-at-keyboard-sa-mic.html">Electric fan at keyboard sa mic? 7 paraan</a></h3>Karamihan libre, bago ka bumili ng bagong mic.</li><li><h3><a href="guides/noise-cancelling-mic-app-one-time-payment.html">Noise cancelling app without a monthly fee</a></h3>Seven things to check before you pay.</li></ul>
+</div></section>
+
+<section class="band faq" id="questions" style="background:var(--pale)"><div class="in">
   <h2>Questions people ask</h2>
   <div>
     <details open><summary>Is my call sent anywhere?</summary><p>No. Hush processes your audio on your own PC, not in the cloud.</p></details>
+    <details><summary>How much is Hush, and how do I buy it?</summary><p>₱250, one-time payment, for one Windows PC. Install Hush, open Settings and press Buy a license. You pay with GCash, and we email your activation code after we check the payment.</p></details>
+    <details><summary>Is there a free version?</summary><p>Yes. Hush is free for 60 minutes every day, and you don't need a card.</p></details>
+    <details><summary>Will it remove every sound?</summary><p>No app can promise that. Hush reduces noise like fans, traffic and keyboards. Try the free minutes with your own mic, and press Test mic to hear what your callers hear.</p></details>
+    <details><summary>Is it safe to install?</summary><p>Hush is made by a small developer, so Windows may show a warning for a new app. Download it only from this website or our GitHub page, and scan the file with your antivirus first if you want to be sure.</p></details>
     <details><summary>Does it work on Mac or phones?</summary><p>Not at the moment. Hush is for Windows PCs.</p></details>
     <details><summary>Do captions need the internet?</summary><p>Only once, to download the caption files. After that, captions work offline. They are in English.</p></details>
     <details><summary>Can I use one code on two computers?</summary><p>One code activates one Windows PC. Message us if you need more.</p></details>
@@ -212,6 +227,7 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
 <footer class="band" style="padding-block:56px"><div class="in">
   <div><strong>Hush by ARMG Tech</strong><p>Noise cancelling for your mic, made for people who talk for a living.</p></div>
   <div><strong>Talk to us</strong><a href="https://www.facebook.com/profile.php?id=61597756030163">ARMG Technology on Facebook</a><br><a href="mailto:armgtechnology@gmail.com">armgtechnology@gmail.com</a></div>
+  <div><strong>Learn</strong><a href="guides/">Free guides</a><br><a href="https://github.com/armgtech/hush-releases/releases">What's new in Hush</a></div>
   <div><strong>Follow for daily videos</strong><a href="https://www.instagram.com/armgtechnology/">Instagram: @armgtechnology</a><br><a href="https://www.tiktok.com/@armg.tech">TikTok: @armg.tech</a></div>
 </div></footer>
 
