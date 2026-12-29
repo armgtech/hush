@@ -78,6 +78,7 @@ ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:
 ol li{counter-increment:s;border-top:4px solid var(--act);padding-top:18px;color:var(--soft)}
 ol li::before{content:counter(s);display:block;font-size:40px;line-height:1;font-weight:800;color:var(--act);margin-bottom:12px}
 ol h3{color:var(--ink);margin-bottom:6px}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}.vids figure{margin:0}.vids video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:var(--deep)}.vids figcaption{margin-top:14px;color:var(--soft)}.vids h3{color:var(--ink);margin-bottom:4px}
 
 .price{background:var(--act);color:#fff}
 .price .in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,88px);align-items:center}
@@ -107,7 +108,7 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
  .wave{height:150px;gap:4px}.wave b:nth-child(n+45){display:none}
  .feat,.wid .in,.price .in,.faq .in{grid-template-columns:1fr}
  .feat>img{order:2;width:min(320px,86%)}
- ol{grid-template-columns:1fr 1fr}
+ ol{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr}
 }
 @media(max-width:520px){.list,ol{grid-template-columns:1fr}.btn{flex:1 1 100%;justify-content:center}nav .btn{flex:none;min-height:46px;padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -184,6 +185,10 @@ footer strong{color:#fff;display:block;margin-bottom:6px}footer p{max-width:44ch
     <li><h3>Choose your speakers</h3>Pick the headset or speakers you listen on.</li>
     <li><h3>Choose CABLE Output</h3>Set it as the microphone in your calling app. On a Mac, choose Hush Microphone.</li>
   </ol>
+  <div class="vids" id="videos">
+    <figure><video controls playsinline preload="none" width="1280" height="720" poster="img/setup-windows.jpg" src="video/hush-setup-windows.mp4" aria-label="Video: how to set up Hush on Windows. All steps are written on the screen."></video><figcaption><h3>Video: set up Hush on Windows</h3>Every step from the download to your first call. 1 min 19 sec, 13 MB.</figcaption></figure>
+    <figure><video controls playsinline preload="none" width="1280" height="720" poster="img/setup-mac.jpg" src="video/hush-setup-mac.mp4" aria-label="Video: how to set up Hush on a Mac. All steps are written on the screen."></video><figcaption><h3>Video: set up Hush on a Mac</h3>Every step, also how to open Hush the first time. 1 min 25 sec, 13 MB.</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band price" id="price"><div class="in">
